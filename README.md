@@ -47,7 +47,7 @@ The report documents the following preparation tasks:
 - trim leading/trailing whitespace
 - standardise airline naming/capitalisation
 - map/replace airport codes with full airport names (using airport reference data)
-- standardise `scheduled_charter` labels (for example, unify variations such as `Scheduled`, `schedule`, `S`, `Charter`)
+- standardise `scheduled_charter` labels to a consistent target scheme: `Scheduled` or `Charter` (for example, unify variants such as `schedule` and `S` into `Scheduled`)
 
 ## Analytical Data Model
 
@@ -123,6 +123,17 @@ The report describes four key visualisations:
    - explores relationship between flight volume and delay severity, segmented by scheduled vs charter.
 
 Associated screenshots are available as `Sheet 1.png` to `Sheet 4.png`.
+
+### Current Worksheet Name Mapping
+
+Until worksheet names are renamed in Tableau, use this mapping:
+
+| Workbook sheet name | Visualisation type |
+| --- | --- |
+| `Sheet 1` | Parameter-driven KPI chart |
+| `Sheet 2` | Dual-axis time series |
+| `Sheet 3` | Seasonal heatmap |
+| `Sheet 4` | Flight type scatter plot |
 
 ## How to Use This Repository
 
