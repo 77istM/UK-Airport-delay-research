@@ -1,171 +1,93 @@
-# UK Airport Delay Research
+# UK Airport Delay Research — Showcase
 
-This repository contains a Tableau-based research project on UK airport punctuality trends, focusing on delay behavior by airline, airport, month, and flight type.
+This repository packages a compact, interview-ready analytics project that investigates UK airport punctuality and delay patterns. It combines data preparation, dimensional modelling, OLAP thinking and visual storytelling in Tableau — ideal to highlight core data-analytics skills for hiring managers.
 
-## Project Goal
+**Quick links:** [Workbook: dm1.twb](dm1.twb) · [Report PDF](UK%20Airport%20delays%20IATA%20dataset%20prof.pdf) · [Screenshots: Sheet 1](Sheet%201.png), [Sheet 2](Sheet%202.png), [Sheet 3](Sheet%203.png), [Sheet 4](Sheet%204.png)
 
-Analyse UK airport flight punctuality data to support research and decision-making across:
-- airport operations
-- airline performance monitoring
-- policy/regulatory oversight
-- passenger reliability insights
+**What this demonstrates:** data wrangling, star-schema modelling, KPI design, parameter-driven visualisation, time-series/seasonal analysis, and actionable storytelling.
 
-The project combines:
-1. data preparation in Tableau Prep
-2. dimensional modelling (star schema)
-3. OLAP design thinking
-4. visual analytics in Tableau
+**Table of contents**
+- [Overview](#overview)
+- [Highlights](#highlights)
+- [Repository files](#repository-files)
+- [How to view (quick)](#how-to-view-quick)
+- [Sheet 1](#sheet-1)
+- [Sheet 2](#sheet-2)
+- [Sheet 3](#sheet-3)
+- [Sheet 4](#sheet-4)
+- [Interview talking points](#interview-talking-points)
 
-## Repository Contents
+## Overview
 
-- `dm1.twb` — Tableau workbook containing the analytical model and visualisations.
-- `Sheet 1.png` to `Sheet 4.png` — exported worksheet snapshots.
-- `UK Airport delays IATA dataset.docx` — report write-up and methodology narrative.
-- `UK Airport delays IATA dataset prof.pdf` — report output version.
-- `README.md` — this documentation.
+The analysis uses monthly punctuality records modelled into a star schema and visualised via a parameterised Tableau workbook. The focus is on identifying delay hotspots, carrier performance versus dynamic KPI thresholds, seasonal patterns, and differences by flight type.
 
-## Data Scope and Grain
+## Highlights
 
-Based on the workbook and report, the analysis uses monthly punctuality records and models data at approximately:
+- **Skills showcased:** Tableau (Desktop & Prep), data modelling (star schema), EDA, KPI design, storytelling, SQL/Python-ready modelling patterns.
+- **Deliverables:** interactive workbook, exported sheet images, written report (DOCX + PDF).
+- **Audience impact:** operations teams, airline analysts, policy/regulatory reviewers.
 
-**one row per reporting period × reporting airport × airline × flight type (and route context in warehouse design).**
+## Repository files
 
-Core analytical fields present in the workbook include:
-- `Report_Year`
-- `Report_Month`
-- `airport_name`
-- `airline_name`
-- `scheduled_charter`
-- `number_flights_matched`
-- `average_delay_mins`
+- [dm1.twb](dm1.twb) — Tableau workbook with the analytical model and visualisations.
+- [Sheet 1.png](Sheet%201.png) — exported snapshot (KPI chart).
+- [Sheet 2.png](Sheet%202.png) — exported snapshot (time series).
+- [Sheet 3.png](Sheet%203.png) — exported snapshot (seasonal heatmap).
+- [Sheet 4.png](Sheet%204.png) — exported snapshot (flight type scatter).
+- [UK Airport delays IATA dataset.docx](UK%20Airport%20delays%20IATA%20dataset.docx) — write-up and methodology.
+- [UK Airport delays IATA dataset prof.pdf](UK%20Airport%20delays%20IATA%20dataset%20prof.pdf) — printable report.
 
-## Data Preparation Summary (Tableau Prep)
+## How to view (quick)
 
-The report documents the following preparation tasks:
-- union monthly source files into a single pipeline
-- remove duplicate rows
-- trim leading/trailing whitespace
-- standardise airline naming/capitalisation
-- map/replace airport codes with full airport names (using airport reference data)
-- standardise `scheduled_charter` labels to a consistent target scheme: `Scheduled` or `Charter` (for example, unify variants such as `schedule` and `S` into `Scheduled`)
+1. Open `[dm1.twb](dm1.twb)` in Tableau Desktop or Tableau Public (Tableau Desktop recommended).
+2. If prompted, repoint data connections to local CSVs (the workbook references CSVs such as `Fact_Punctuality.csv`).
+3. Open each worksheet from the workbook sidebar and interact with the `Target Delay` parameter to see KPI colour changes.
 
-## Analytical Data Model
+## Sheet 1
 
-The documented warehouse design follows a **star schema** pattern:
+Purpose: parameter-driven KPI comparison by airline.
 
-### Fact Table
-- `Fact_Punctuality`
-  - keys: `date_id`, `airport_id`, `airline_id`, `route_id`, `flight_type_id`
-  - measures include:
-    - `number_flights_matched`
-    - `number_flights_cancelled`
-    - `average_delay_mins`
-    - late-flight percentage buckets
+How to interpret: change the `Target Delay` parameter to show which airlines meet or miss the threshold; useful for succinct executive summaries.
 
-### Dimension Tables
-- `Dim_Date`
-- `Dim_Airport`
-- `Dim_Airline`
-- `Dim_Route`
-- `Dim_Flight_Type`
+Key takeaway (presentable): highlights carriers that consistently exceed the operational delay target.
 
-Design rationale highlighted in the report:
-- OLAP-friendly separation of facts vs dimensions
-- surrogate integer keys for faster joins and cleaner integration
-- explicit separation of reporting airport and destination route context
+![Sheet 1 — KPI chart](Sheet%201.png)
 
-## OLAP Design Summary
+## Sheet 2
 
-The report describes an OLAP cube using `Fact_Punctuality` with dimensions and hierarchies such as:
-- **Time:** Year → Month
-- **Destination:** Country → City
-- **Reporting Airport:** Country → Airport
-- **Airline:** Airline Name
-- **Flight Type:** Scheduled/Charter
+Purpose: dual-axis time series — flight volume vs average delay.
 
-Example OLAP operations discussed:
-- drill-down (year to month)
-- roll-up (city to country)
-- slice (single airline focus)
+How to interpret: examine correlation between traffic and delays, and spot periods with simultaneous volume and delay spikes.
 
-## Tableau Workbook (`dm1.twb`)
+Key takeaway (presentable): seasonal/operational events coincide with measurable delay increases.
 
-The workbook contains four worksheets (named `Sheet 1`–`Sheet 4`) and uses a parameter-driven KPI threshold approach.
+![Sheet 2 — Time series](Sheet%202.png)
 
-### Workbook Data Sources
-The workbook references CSV-based tables:
-- `Fact_Punctuality.csv`
-- `Dim_Airline.csv`
-- `Dim_Airport.csv`
-- `Dim_FlightType.csv`
+## Sheet 3
 
-> Note: The workbook currently stores original local Windows file path references in connection metadata. If the source CSV files are not present locally, you must repoint data connections in Tableau.
+Purpose: seasonal heatmap by month and airline.
 
-### Calculated / Interactive Logic
-- Parameter: **Target Delay Parameter** (`Parameter 1`)
-  - default: `25`
-  - range: `0` to `60` (step `5`)
-- Calculated field: **KPI Color Code**
-  - compares `AVG(average_delay_mins)` against the delay target
-  - outputs `Met Target` or `Missed Target`
+How to interpret: quickly spot month-level hotspots and carriers responsible for seasonal variance.
 
-## Visualisations (Project Deliverables)
+Key takeaway (presentable): clear monthly patterns useful for resource planning.
 
-The report describes four key visualisations:
+![Sheet 3 — Seasonal heatmap](Sheet%203.png)
 
-1. **Parameter-driven KPI chart**
-   - compares airline delay performance against a dynamic threshold.
-2. **Dual-axis time series**
-   - overlays flight volume and average delays over time.
-3. **Seasonal heatmap**
-   - highlights monthly/seasonal delay hotspots by carrier.
-4. **Flight type scatter plot**
-   - explores relationship between flight volume and delay severity, segmented by scheduled vs charter.
+## Sheet 4
 
-Associated screenshots are available as `Sheet 1.png` to `Sheet 4.png`.
+Purpose: flight-type scatter (Scheduled vs Charter) showing delay vs volume.
 
-### Current Worksheet Name Mapping
+How to interpret: segmentation reveals whether lower-volume charter operations show different delay profiles than scheduled services.
 
-Until worksheet names are renamed in Tableau, use this mapping:
+Key takeaway (presentable): flight-type specific interventions can be prioritised.
 
-| Workbook sheet name | Visualisation type |
-| --- | --- |
-| `Sheet 1` | Parameter-driven KPI chart |
-| `Sheet 2` | Dual-axis time series |
-| `Sheet 3` | Seasonal heatmap |
-| `Sheet 4` | Flight type scatter plot |
+![Sheet 4 — Flight type scatter](Sheet%204.png)
 
-## How to Use This Repository
+## Interview talking points
 
-### View Documentation and Outputs
-- Read this `README.md`.
-- Review the report in `UK Airport delays IATA dataset.docx` (or PDF version).
-- Check the worksheet images for quick visual references.
+- Explain the data pipeline: Tableau Prep ➜ star-schema fact/dim model ➜ Tableau workbook.
+- Highlight the KPI parameter design and why it helps stakeholders iterate quickly.
+- Discuss modelling choices (surrogate keys, grain selection, dedupe rules).
+- Share reproducibility gaps and immediate improvements (add sample CSVs, rename sheets, include DDL and a prep flow).
 
-### Open and Explore the Tableau Workbook
-1. Open `dm1.twb` in Tableau Desktop.
-2. If prompted, repoint data connections to local copies of required CSV files.
-3. Validate field mappings and data types.
-4. Interact with filters and the delay parameter to reproduce insights.
-
-## Known Limitations
-
-- Raw CSV source files are not currently included in this repository snapshot.
-- Workbook sheet names are generic (`Sheet 1` etc.), which reduces discoverability.
-- Connection metadata includes machine-specific file paths from the original author environment.
-
-## Suggested Improvements
-
-- Add source CSV datasets (or a sample subset) with a clear data dictionary.
-- Rename worksheets from generic names to semantic business titles.
-- Include SQL DDL scripts used for star schema implementation.
-- Add a reproducible data-refresh workflow (Tableau Prep flow + load script).
-- Add a simple architecture diagram (prep → warehouse → OLAP → Tableau).
-
-## Research Value
-
-This project demonstrates a practical analytics pipeline from data cleaning to BI reporting, with useful patterns for:
-- operational performance monitoring
-- seasonal bottleneck identification
-- carrier-level punctuality benchmarking
-- decision support for airport and airline planning
+---
