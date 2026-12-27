@@ -83,11 +83,11 @@ Key takeaway (presentable): flight-type specific interventions can be prioritise
 
 ![Sheet 4 — Flight type scatter](Sheet%204.png)
 
-## Interview talking points
+## Summary points
 
-- Explain the data pipeline: Tableau Prep ➜ star-schema fact/dim model ➜ Tableau workbook.
-- Highlight the KPI parameter design and why it helps stakeholders iterate quickly.
-- Discuss modelling choices (surrogate keys, grain selection, dedupe rules).
+- Data pipeline: Tableau Prep ➜ star-schema fact/dim model ➜ Tableau workbook.
+- KPI parameter design and how agile iteration works .
+- Modelling choices (surrogate keys, grain selection, dedupe rules).
 - Share reproducibility gaps and immediate improvements (add sample CSVs, rename sheets, include DDL and a prep flow).
 
 ---
